@@ -124,7 +124,10 @@ override fun onCreate() {
 
 
 
+## onResume
 
+> activity 에 초점을 맞춘다.  
+> 유저가 엑티비티와 상호작용할 수 있도록 엑티비티를 준비시킨다.  
 
 
 
