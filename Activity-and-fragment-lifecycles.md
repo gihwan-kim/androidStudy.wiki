@@ -50,7 +50,7 @@ __Fragment LifeCycle 과 해당하는 콜백__
 
 > 언제 콜백함수들이 호출되는지, 각 콜백함수가 무엇을 하는지  
 
-## onCreate()
+## Activity : onCreate()
 ```
 엑티비티의 초기화  
 엑티비티가 초기화된 이후에 한번만 호출된다.
@@ -66,7 +66,7 @@ __Log class__
 2. Log.e() : error
 3. Log.w() : warings 
 
-## onStart()
+## Activity : onStart()
 ```
 onCreate() 메소드 호출이후에 호출된다.  
 onStart() 시작한이후 activity 가 화면에 보인다.  
@@ -124,10 +124,66 @@ override fun onCreate() {
 
 
 
-## onResume
+## Activity : onResume
 
-> activity 에 초점을 맞춘다.  
-> 유저가 엑티비티와 상호작용할 수 있도록 엑티비티를 준비시킨다.  
+```
+activity 에 초점을 맞춘다.
+유저가 엑티비티와 상호작용할 수 있도록 엑티비티를 준비시킨다.
+```
+
+## Activity : onDestroy
+```
+activity 가 완전하게 종료되었음을 의미  
+garbage-collected 가 될 수 있다.  
+  ❓ Garbage collection : 더이상 사용하지 않는 object 를 비운다.
+onDestroy() 가 호출되면 OS 는 해당 리소스들을 없앨 수 있다고 판단하여 메모리에서 비운다.
+```
+
+__코드가 엑티비티의 finish() 메소드를 호출하거나 유저가 앱을 강제종료할 경우 엑티비티는 완전하게 종료되어야한다__
+
+> finish() : 엑티비티가 끝나거나 닫고싶을 경우 호출한다.
+- [finish()](https://developer.android.com/reference/android/app/Activity.html#finish()) 
+
+__Android System 이 앱이 너무 오랫동안 스크린에 띄워지지 않을 경우 배터리 보존을 위해 종료시킬 수도 있다.__
+
+
+- onDestroy() 가 호출된다음에 다시 해당 엑티비티에 들어가게될 경우 onCreate() 부터 시작한다.
+
+💯 __onCreate(), onDestroy() 메소드는 각 activity 인스턴스가 살아있을 동안 한번씩만 호출된다__
+
+## Activity 를 벗어났다가 다시 들어갈때
+
+> 앱을 벗어나서 다른 앱을 실행시키거나 할때 앱이 백그라운드에서도 돌아간다면 많은 자원을 낭비할것이다.  
+
+- onStart() onStop() 메소드는 엑티비티를 벗어나거나 다시 들어갈때 호출된다.
+- background 환경으로 들어갈때 앱을 정지시켜주거나 foreground 로 돌아갈때 다시 시작해주기위해서 이런 메소드들을 오버라이드해야한다. 
+
+## activity 가리기
+
+[foreground]
+- 앱이 시작하면 onCreate() 메소드를 호출하고 onStart() 메소드를 호출하여 화면을 띄워준다.
+- onResume() 메소드를 호출하면 app 은 유저가 사용할 수 있게된다.(get focus)
+[background]
+- onPause() 호출이후에 유저가 해당 부분을 사용할 수 없게된다(lose focus)
+- onStop() 호출이후 화면에서 확인할 수 없다.
+
+![visible and focuse](https://user-images.githubusercontent.com/33623130/93058535-7cfc3c80-f6aa-11ea-9918-17deae7ff3ed.png)
+
+[ 위쪽 activity ]
+> onPause()함수만 호출되었고 아직 onStop() 메소드를 호출하지 않았기 때문에  
+> visible 하고 focus 만 잃은 상태이다.  
+- focus 를 잃었기 때문에 user 는 activity 를 사용할 수 없다.
+
+💯  앱이 백그라운드에서도 계속 실행되게 하고싶은 경우 
+Why is this difference important? Consider the physics app. You might want the simulation to stop when the app is in the background and keep running when the app is partially obscured. In this case you would stop the simulation in onStop(). If you wanted the simulation to stop when the activity is partially obscured, you would put the code to stop the simulation in onPause().
+
+Whatever code runs in onPause() blocks other things from displaying, so keep the code in onPause() lightweight. For example, if a phone call comes in, the code in onPause() may delay the incoming-call notification
+
+??
+
+
+
+
 
 
 
