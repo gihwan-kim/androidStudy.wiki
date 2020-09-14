@@ -1,4 +1,4 @@
-### 알 수 있는 것들..
+## 알 수 있는 것들..
 
 > activity 와 fragment 의 lifecycle 을 배울 수 있다.  
 > 복잡한 lifecycle 상황을 어떻게 다룰지  
@@ -22,7 +22,8 @@ activity 와 유사하다.
 3. 안드로이드 시스템의 리소스를 많이 잡아먹음
 ```
 
-### 선수지식
+## 선수지식
+
 __onCreate() 매소드가 하는일__
 ```
 1. 엑티비티가 시작할때 호출된다.  
@@ -39,7 +40,7 @@ __onCreate() 매소드가 하는일__
 > Timber 라이브러리 사용해보기  
 > fragment 상태에 따라서 log 남겨보기  
 
-### LifeCycle ?
+## LifeCycle ?
 
 __Activity LifeCycle 과 해당하는 콜백__
 ![Activity lifecycle and callback](https://user-images.githubusercontent.com/33623130/93046575-11f43b00-f695-11ea-8885-d48fbeceaf48.png)
@@ -49,7 +50,7 @@ __Fragment LifeCycle 과 해당하는 콜백__
 
 > 언제 콜백함수들이 호출되는지, 각 콜백함수가 무엇을 하는지  
 
-### onCreate()
+## onCreate()
 ```
 엑티비티의 초기화  
 엑티비티가 초기화된 이후에 한번만 호출된다.
@@ -65,7 +66,7 @@ __Log class__
 2. Log.e() : error
 3. Log.w() : warings 
 
-### onStart()
+## onStart()
 ```
 onCreate() 메소드 호출이후에 호출된다.  
 onStart() 시작한이후 activity 가 화면에 보인다.  
@@ -76,7 +77,7 @@ onStart() 시작한이후 activity 가 화면에 보인다.
 1️⃣  유저가 앱을 시작해서 다시 기기의 홈화면으로 이동한다면 엑티비티는 정지되고 화면에 출력되지 않는다.
 2️⃣  홈화면에서 다시 앱으로 이동하면 onStart() 는 다시 호훌되지만 onCreate() 는 호출되지 않는다.
 
-### Timber
+## Timber
 
 > Timber : logging library  
 ```
