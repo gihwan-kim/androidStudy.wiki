@@ -2,7 +2,7 @@
 
 ### 얻을 수 있는 것들..
 
-> LiveMode, LiveData object 에 관해 학습  
+> ViewModel, LiveData object 에 관해 학습  
 > 화면회전 같은 구성이 변화할때 data 가 보존될 수 있도록 하는 역할을 한다.  
 > LiveData 에서 캡슐화된 앱의 UI 데이터를 변환시킬 수 있다.  
 > Observer method 를 추가시켜서 LiveData 의 값이 변할때 관찰할 수 있다.  
